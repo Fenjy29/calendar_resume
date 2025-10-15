@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме Golang-разработчика | Иван Льгов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            padding: 30px;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .salary {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .job-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .job-info span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        section {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h2 {
+            color: #3a7bd5;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h3 {
+            color: #00a8ff;
+            margin: 15px 0 10px;
+        }
+        
+        .experience-item {
+            margin-bottom: 25px;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .company {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .period {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .position {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .skill-tag {
+            background-color: #e9f4ff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .skill-tag.confirmed {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .education-item {
+            margin-bottom: 20px;
+        }
+        
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .calendar-container {
+            margin-top: 30px;
+            padding: 25px;
+        }
+        
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .calendar th, .calendar td {
+            width: 14.28%;
+            text-align: center;
+            padding: 12px 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .calendar th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+        
+        .weekend {
+            background-color: #f9f9f9;
+        }
+        
+        .current-day {
+            background-color: #ffeaa7;
+            font-weight: bold;
+        }
+        
+        caption {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            caption-side: top;
+            color: #3a7bd5;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        a {
+            color: #3a7bd5;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+        
+        strong {
+            font-weight: 600;
+        }
+        
+        em {
+            font-style: italic;
+        }
+        
+        .about-me {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3a7bd5;
+        }
+        
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .job-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Резюме -->
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>Golang-разработчик</h1>
+                    <div class="salary">100 000 ₽ на руки</div>
+                </div>
+            </div>
+            
+            <div class="job-info">
+                <span>Постоянная работа</span>
+                <span>Подработка</span>
+                <span>На месте работодателя</span>
+                <span>Время в пути не имеет значения</span>
+                <span>Не могу в командировки</span>
+            </div>
+            
+            <div class="contact-info">
+                <a href="tel:+79152520224">
+                    <span>+7 915 252-02-24</span>
+                </a>
+                <a href="mailto:lgovivan2018@mail.ru">
+                    <span>lgovivan2018@mail.ru</span>
+                </a>
+            </div>
+        </header>
+        
+        <section>
+            <h2>Опыт работы: 1 год 5 месяцев</h2>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="company">Индивидуальное предпринимательство / частная практика / фриланс</div>
+                    <div class="period">1 год и 5 месяцев</div>
+                </div>
+                
+                <div class="position">Backend разработчик</div>
+                <div class="period">Июнь 2024 — сейчас (1 год и 5 месяцев)</div>
+                <ul>
+                    <li>Разработка backend на Golang</li>
+                    <li>Разработка frontend на Vue.js, Nuxt.js</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Git</div>
+                <div class="skill-tag">SQL</div>
+                <div class="skill-tag">Английский язык</div>
+                <div class="skill-tag">Vue.js</div>
+                <div class="skill-tag">Nginx</div>
+                <div class="skill-tag">Golang</div>
+                <div class="skill-tag">Docker</div>
+                <div class="skill-tag">gRPC</div>
+                <div class="skill-tag">REST</div>
+                <div class="skill-tag">Linux</div>
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">MySQL</div>
+                <div class="skill-tag">Redis</div>
+                <div class="skill-tag">RabbitMQ</div>
+                <div class="skill-tag">PostgreSQL</div>
+                <div class="skill-tag">MongoDB</div>
+                <div class="skill-tag">SQLite</div>
+                <div class="skill-tag">RQLite</div>
+            </div>
+            
+            <h3>Подтвержденные навыки</h3>
+            <div class="skills-grid">
+                <div class="skill-tag confirmed">Docker</div>
+                <div class="skill-tag confirmed">Git</div>
+                <div class="skill-tag confirmed">Golang</div>
+                <div class="skill-tag confirmed">Linux</div>
+                <div class="skill-tag confirmed">Python</div>
+                <div class="skill-tag confirmed">SQL</div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Образование</h2>
+            <div class="education-item">
+                <div class="education-header">
+                    <div class="company">Российский экономический университет имени Г.В. Плеханова, Москва</div>
+                    <div class="period">2027 - Неоконченное высшее</div>
+                </div>
+                <div class="position">Математическое обеспечение и администрирование информационных систем</div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>О себе</h2>
+            <div class="about-me">
+                <p>Есть опыт работы на Golang. Разрабатывал микросервисы с использованием gRPC, RabbitMQ, Docker, также писал техническую документацию Swagger. Помимо Golang занимаюсь машинным обучением (sklearn, PyTorch).</p>
+                <p>Участвовал в разработке крипто-торгового бота (микросервисная архитектура), модели машинного обучения (предсказывает стоимость валюты по индикаторам).</p>
+                <p>Есть опыт написания REST API.</p>
+                <p>Работал с PostgreSQL, MongoDB, SQLite, MySQL, RQLite и redis для кэширования.</p>
+            </div>
+        </section>
+        
+        <hr>
+        
+        <!-- Календарь -->
+        <div class="calendar-container">
+            <h2>Календарь на текущий месяц</h2>
+            <table class="calendar">
+                <caption>Октябрь 2025</caption>
+                <thead>
+                    <tr>
+                        <th>Пн</th>
+                        <th>Вт</th>
+                        <th>Ср</th>
+                        <th>Чт</th>
+                        <th>Пт</th>
+                        <th class="weekend">Сб</th>
+                        <th class="weekend">Вс</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="weekend"><strong><del>30</del></strong></td>
+                        <td class="weekend"><strong>1</strong></td>
+                    </tr>
+                    <tr>
+                        <td><del>2</del></td>
+                        <td><del>3</del></td>
+                        <td><del>4</del></td>
+                        <td><del>5</del></td>
+                        <td><del>6</del></td>
+                        <td class="weekend"><strong><del>7</del></strong></td>
+                        <td class="weekend"><strong><del>8</del></strong></td>
+                    </tr>
+                    <tr>
+                        <td><del>9</del></td>
+                        <td><del>10</del></td>
+                        <td><del>11</del></td>
+                        <td><del>12</del></td>
+                        <td><del>13</del></td>
+                        <td class="weekend"><strong><del>14</del></strong></td>
+                        <td class="weekend"><strong><del>15</del></strong></td>
+                    </tr>
+                    <tr>
+                        <td><del>16</del></td>
+                        <td><del>17</del></td>
+                        <td><del>18</del></td>
+                        <td><del>19</del></td>
+                        <td><del>20</del></td>
+                        <td class="weekend"><strong><del>21</del></strong></td>
+                        <td class="weekend"><strong><del>22</del></strong></td>
+                    </tr>
+                    <tr>
+                        <td><del>23</del></td>
+                        <td><del>24</del></td>
+                        <td><del>25</del></td>
+                        <td class="current-day"><mark>26</mark></td>
+                        <td>27</td>
+                        <td class="weekend"><strong>28</strong></td>
+                        <td class="weekend"><strong>29</strong></td>
+                    </tr>
+                    <tr>
+                        <td>30</td>
+                        <td>31</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="weekend"><strong></strong></td>
+                        <td class="weekend"><strong></strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>© 2025 Иван Льгов | Резюме Golang-разработчика</p>
+        </footer>
+    </div>
+</body>
+</html>
